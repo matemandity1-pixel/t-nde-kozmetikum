@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ajánlatkérés &amp; Naptár – Németh Tünde kozmetika</title>
+  <style>
+    :root {
+      --bg: #faf6f1;
+      --panel: #ffffff;
+      --panel-2: #f3ece3;
+      --text: #3d3229;
+      --muted: #8a7a6b;
+      --accent: #c96f4a;
+      --accent-2: #e0a899;
+      --border: #e8ddd0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+    header {
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 66px;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand { font-weight: 800; font-size: 1.05rem; }
+    nav { display: flex; gap: 16px; flex-wrap: wrap; font-size: 0.92rem; color: var(--muted); }
+    nav a:hover, nav a.active { color: var(--accent-2); font-weight: 600; }
+    .btn {
+      display: inline-block;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      font-size: 0.94rem;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+    }
+    .btn-ghost {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .hero {
+      padding: 58px 0 46px;
+      border-bottom: 1px solid var(--border);
+      background: radial-gradient(circle at 85% 20%, color-mix(in srgb, var(--accent) 24%, transparent), transparent 55%);
+    }
+    .pill {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--accent-2);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(2rem, 4.5vw, 3.1rem); line-height: 1.15; margin-bottom: 14px; }
+    .lead { color: var(--muted); max-width: 720px; margin-bottom: 24px; font-size: 1.04rem; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    section { padding: 48px 0; }
+    h2 { font-size: 1.65rem; margin-bottom: 8px; }
+    .sub { color: var(--muted); margin-bottom: 24px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .card h3 { margin-bottom: 8px; }
+    .card p, .card li { color: var(--muted); font-size: 0.94rem; }
+    .card ul { padding-left: 18px; margin-top: 8px; }
+    label { display: block; font-size: 0.88rem; color: var(--muted); margin-bottom: 6px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      font-family: inherit;
+      margin-bottom: 14px;
+    }
+    .slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+    .slot-btn {
+      padding: 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .slot-btn.active {
+      background: var(--accent-2);
+      color: var(--bg);
+      font-weight: 700;
+      border-color: var(--accent-2);
+    }
+    .msg-box {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--panel-2);
+      border: 1px solid var(--accent-2);
+      font-size: 0.9rem;
+      display: none;
+    }
+    .review-stars { color: var(--accent-2); letter-spacing: 2px; }
+    .review-author { color: var(--muted); font-size: 0.88rem; margin-bottom: 10px; }
+    .review-text { font-style: italic; }
+    .galery-tile img { width: 100%; height: 100%; object-fit: cover; border-radius: 11px; display: block; }
+    .galery-tile {
+      height: 170px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: linear-gradient(135deg, var(--panel-2), var(--panel));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-align: center;
+      padding: 14px;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0;
+      color: var(--muted);
+      font-size: 0.86rem;
+      margin-top: 32px;
+    }
+    .foot-wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    @media (max-width: 760px) {
+      .nav-wrap { padding: 10px 0; }
+      .brand { font-size: 1rem; }
+      nav {
+        order: 3;
+        width: 100%;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        padding-bottom: 6px;
+        -webkit-overflow-scrolling: touch;
+      }
+      nav a { white-space: nowrap; }
+      .hero { padding: 36px 0 30px; }
+      h1 { font-size: 1.85rem; }
+      section { padding: 32px 0; }
+      .slots { grid-template-columns: repeat(2, 1fr); }
+      .btn-row .btn { flex: 1 1 auto; text-align: center; }
+      .galery-tile { height: 130px; }
+    }
+    </style>
+</head>
+<body>
+  
+    <header>
+      <div class="container nav-wrap">
+        <a href="index.html" class="brand">Németh Tünde kozmetika</a>
+        <nav><a href="index.html" class="">Kezdőlap</a><a href="szolgaltatasok.html" class="">Szolgáltatások</a><a href="velemenyek.html" class="">Vélemények</a><a href="rolunk.html" class="">Rólunk & Galéria</a><a href="foglalas.html" class="active">Ajánlatkérés & Naptár</a></nav>
+        <a href="tel:+36304759135" class="btn btn-primary">Hívás: +36 30 475 9135</a>
+      </div>
+    </header>
+    
+  <section>
+    <div class="container">
+      <h1>Ajánlatkérés és Naptár</h1>
+      <p class="sub">Válassz napot és idősávot, majd töltsd ki az ajánlatkérő űrlapot.</p>
+      <form id="bookingForm" class="grid-2" data-demo="1" action="#">
+        
+        <div class="card">
+          <h3>Ajánlatkérő űrlap</h3>
+          <label for="nev">Név</label>
+          <input id="nev" name="Név" type="text" required placeholder="Pl. Nagy Gábor" />
+
+          <label for="tel">Telefonszám</label>
+          <input id="tel" name="Telefonszám" type="tel" required placeholder="+36 30 000 0000" />
+
+          <label for="email">E-mail cím (válaszhoz)</label>
+          <input id="email" name="E-mail" type="email" placeholder="pelda@email.hu" />
+
+          <label for="leiras">Rövid leírás</label>
+          <textarea id="leiras" name="Leírás" rows="3" placeholder="Mire van szükséged?"></textarea>
+
+          <input type="hidden" name="Kért idősáv" id="hidSav" value="08:00" />
+          <button type="submit" class="btn btn-primary">Ajánlatkérés elküldése</button>
+          <div id="resultBox" class="msg-box"></div>
+        </div>
+
+        <div class="card">
+          <h3>Naptár / Időpontválasztó</h3>
+          <label for="nap">Válassz dátumot</label>
+          <input id="nap" name="Kért nap" type="date" required />
+
+          <label>Válassz idősávot</label>
+          <div class="slots">
+            <button type="button" class="slot-btn active" data-slot="08:00">08:00</button>
+<button type="button" class="slot-btn" data-slot="10:00">10:00</button>
+<button type="button" class="slot-btn" data-slot="12:30">12:30</button>
+<button type="button" class="slot-btn" data-slot="14:00">14:00</button>
+<button type="button" class="slot-btn" data-slot="15:30">15:30</button>
+<button type="button" class="slot-btn" data-slot="Egyeztetve">Egyeztetve</button>
+          </div>
+          <p id="slotInfo">Kiválasztott sáv: <strong>08:00</strong></p>
+          <p style="margin-top:10px; color: var(--muted); font-size: 0.86rem;">Demó mód: az e-mail értesítés bekapcsolásához adj meg egy címet a cegek.py-ban.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+  
+    <footer>
+      <div class="container foot-wrap">
+        <div><strong>Németh Tünde kozmetika</strong> • Baja, Tündéri Szépség Stúdió, Németh Tünde kozmetika, Szakértelem Szépség Rólad Szól, Batthyány Lajos u. 13, 6500 • Nyitva:  Hétfő-Kedd 9:00-16:00, Szerda-Péntek 9:00-17:00, Szombat-Vasárnap zárva</div>
+        <div>Többoldalas bemutató verzió</div>
+      </div>
+    </footer>
+    
+  <script>
+    let slot = "08:00";
+    const btns = document.querySelectorAll(".slot-btn");
+    const info = document.getElementById("slotInfo");
+    const hid = document.getElementById("hidSav");
+    const nap = document.getElementById("nap");
+    nap.min = new Date().toISOString().split("T")[0];
+    btns.forEach(b => {
+      b.addEventListener("click", () => {
+        btns.forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        slot = b.dataset.slot;
+        info.innerHTML = `Kiválasztott sáv: <strong>${slot}</strong>`;
+        if (hid) hid.value = slot;
+      });
+    });
+    const form = document.getElementById("bookingForm");
+    form.addEventListener("submit", (e) => {
+      if (form.dataset.demo !== "1") {
+        document.getElementById("resultBox").textContent = "Küldés folyamatban…";
+        return;
+      }
+      e.preventDefault();
+      const nev = document.getElementById("nev").value.trim();
+      const datum = document.getElementById("nap").value || "egyeztetés szerint";
+      const box = document.getElementById("resultBox");
+      box.style.display = "block";
+      box.textContent = `Rögzítve (helyi demó): ${nev} | Dátum: ${datum} | Sáv: ${slot}`;
+    });
+    </script>
+</body>
+</html>

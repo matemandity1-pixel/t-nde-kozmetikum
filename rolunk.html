@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rólunk &amp; Galéria – Németh Tünde kozmetika</title>
+  <style>
+    :root {
+      --bg: #faf6f1;
+      --panel: #ffffff;
+      --panel-2: #f3ece3;
+      --text: #3d3229;
+      --muted: #8a7a6b;
+      --accent: #c96f4a;
+      --accent-2: #e0a899;
+      --border: #e8ddd0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+    header {
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 66px;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand { font-weight: 800; font-size: 1.05rem; }
+    nav { display: flex; gap: 16px; flex-wrap: wrap; font-size: 0.92rem; color: var(--muted); }
+    nav a:hover, nav a.active { color: var(--accent-2); font-weight: 600; }
+    .btn {
+      display: inline-block;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      font-size: 0.94rem;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+    }
+    .btn-ghost {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .hero {
+      padding: 58px 0 46px;
+      border-bottom: 1px solid var(--border);
+      background: radial-gradient(circle at 85% 20%, color-mix(in srgb, var(--accent) 24%, transparent), transparent 55%);
+    }
+    .pill {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--accent-2);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(2rem, 4.5vw, 3.1rem); line-height: 1.15; margin-bottom: 14px; }
+    .lead { color: var(--muted); max-width: 720px; margin-bottom: 24px; font-size: 1.04rem; }
+    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    section { padding: 48px 0; }
+    h2 { font-size: 1.65rem; margin-bottom: 8px; }
+    .sub { color: var(--muted); margin-bottom: 24px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .card h3 { margin-bottom: 8px; }
+    .card p, .card li { color: var(--muted); font-size: 0.94rem; }
+    .card ul { padding-left: 18px; margin-top: 8px; }
+    label { display: block; font-size: 0.88rem; color: var(--muted); margin-bottom: 6px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      font-family: inherit;
+      margin-bottom: 14px;
+    }
+    .slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+    .slot-btn {
+      padding: 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .slot-btn.active {
+      background: var(--accent-2);
+      color: var(--bg);
+      font-weight: 700;
+      border-color: var(--accent-2);
+    }
+    .msg-box {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--panel-2);
+      border: 1px solid var(--accent-2);
+      font-size: 0.9rem;
+      display: none;
+    }
+    .review-stars { color: var(--accent-2); letter-spacing: 2px; }
+    .review-author { color: var(--muted); font-size: 0.88rem; margin-bottom: 10px; }
+    .review-text { font-style: italic; }
+    .galery-tile img { width: 100%; height: 100%; object-fit: cover; border-radius: 11px; display: block; }
+    .galery-tile {
+      height: 170px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: linear-gradient(135deg, var(--panel-2), var(--panel));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-align: center;
+      padding: 14px;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0;
+      color: var(--muted);
+      font-size: 0.86rem;
+      margin-top: 32px;
+    }
+    .foot-wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    @media (max-width: 760px) {
+      .nav-wrap { padding: 10px 0; }
+      .brand { font-size: 1rem; }
+      nav {
+        order: 3;
+        width: 100%;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        padding-bottom: 6px;
+        -webkit-overflow-scrolling: touch;
+      }
+      nav a { white-space: nowrap; }
+      .hero { padding: 36px 0 30px; }
+      h1 { font-size: 1.85rem; }
+      section { padding: 32px 0; }
+      .slots { grid-template-columns: repeat(2, 1fr); }
+      .btn-row .btn { flex: 1 1 auto; text-align: center; }
+      .galery-tile { height: 130px; }
+    }
+    </style>
+</head>
+<body>
+  
+    <header>
+      <div class="container nav-wrap">
+        <a href="index.html" class="brand">Németh Tünde kozmetika</a>
+        <nav><a href="index.html" class="">Kezdőlap</a><a href="szolgaltatasok.html" class="">Szolgáltatások</a><a href="velemenyek.html" class="">Vélemények</a><a href="rolunk.html" class="active">Rólunk & Galéria</a><a href="foglalas.html" class="">Ajánlatkérés & Naptár</a></nav>
+        <a href="tel:+36304759135" class="btn btn-primary">Hívás: +36 30 475 9135</a>
+      </div>
+    </header>
+    
+  <section>
+    <div class="container">
+      <div class="pill">Baja • Kozmetikus</div>
+      <h1>Rólunk</h1>
+      <p class="lead">Kozmetikus feladatoknál segítünk: gyors egyeztetés, átlátható munkamenet, reális árak. Böngészd a szolgáltatásokat, olvasd el az ügyfélvéleményeket, vagy kérj időpontot online.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Ahol megtalálsz</h3>
+          <p>Baja, Tündéri Szépség Stúdió, Németh Tünde kozmetika, Szakértelem Szépség Rólad Szól, Batthyány Lajos u. 13, 6500</p>
+          <p>Nyitvatartás:  Hétfő-Kedd 9:00-16:00, Szerda-Péntek 9:00-17:00, Szombat-Vasárnap zárva</p>
+          <p>Telefon: +36 30 475 9135</p>
+          
+        </div>
+        <div class="card">
+          <h3>Hogyan dolgozunk</h3>
+          <ul>
+            <li>Egyeztetett időpont, pontos határidő</li>
+            <li>Előzetes költségbecslés</li>
+            <li>Korrektség, látható munkafolyamat</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Miért válassz minket</h3>
+          <ul>
+            <li>5,0★ átlagértékelés</li>
+            <li>1 elégedett ügyfél</li>
+            <li>Közvetlen elérés, gyors válasz</li>
+          </ul>
+        </div>
+      </div>
+      <h2 style="margin-top:40px;">Galéria</h2>
+      <p class="sub">Képhelyek – a kész demo később saját fotókkal tölthető fel.</p>
+      <div class="grid-3">
+        <div class="galery-tile">1. munka fotója</div>
+<div class="galery-tile">2. munka fotója</div>
+<div class="galery-tile">3. munka fotója</div>
+<div class="galery-tile">4. munka fotója</div>
+<div class="galery-tile">5. munka fotója</div>
+<div class="galery-tile">6. munka fotója</div>
+      </div>
+      <div class="btn-row" style="margin-top:26px;">
+        <a href="foglalas.html" class="btn btn-primary">Időpontot kérek</a>
+        <a href="index.html" class="btn btn-ghost">← Vissza a kezdőlapra</a>
+      </div>
+    </div>
+  </section>
+  
+    <footer>
+      <div class="container foot-wrap">
+        <div><strong>Németh Tünde kozmetika</strong> • Baja, Tündéri Szépség Stúdió, Németh Tünde kozmetika, Szakértelem Szépség Rólad Szól, Batthyány Lajos u. 13, 6500 • Nyitva:  Hétfő-Kedd 9:00-16:00, Szerda-Péntek 9:00-17:00, Szombat-Vasárnap zárva</div>
+        <div>Többoldalas bemutató verzió</div>
+      </div>
+    </footer>
+    
+</body>
+</html>
